@@ -1,0 +1,18 @@
+[
+  {
+    "user_input": "Quel est le montant total TTC de la facture et la date d'échéance ?",
+    "reference": "Le montant total TTC est de 14 400 EUR et la date d'échéance est fixée au 30 novembre 2026.",
+    "retrieved_contexts": [
+      "Facture N° FAC-2026-089. Total HT : 12 000 EUR. TVA (20%) : 2 400 EUR. Total TTC : 14 400 EUR.",
+      "Conditions de règlement : paiement exigible sous 30 jours, soit au plus tard le 30 novembre 2026."
+    ]
+  },
+  {
+    "user_input": "Quelle est la pénalité prévue en cas de retard de livraison ?",
+    "reference": "Une pénalité forfaitaire de 1,5 % du montant total hors taxes par semaine de retard est appliquée, plafonnée à 10 %.",
+    "retrieved_contexts": [
+      "Article 8 - Pénalités : Tout retard de livraison entraînera une pénalité de 1,5 % du montant HT par semaine entamée.",
+      "Le montant cumulé des pénalités de retard ne pourra excéder un plafond global de 10 % du contrat."
+    ]
+  }
+]

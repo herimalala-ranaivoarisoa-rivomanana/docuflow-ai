@@ -1,0 +1,53 @@
+name: DocuFlow AI Quality & Build CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-api-gateway:
+    name: TypeScript & Prisma Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/api-gateway/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://docuflow:supersecret@localhost:5432/docuflow_db
+      - run: npx tsc --noEmit
+
+  evaluate-ai-quality:
+    name: Ragas LLMOps Quality Gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/ai-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: apps/ai-worker/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Run Ragas Evaluation Suite
+        env:
+          DATABASE_URL: postgresql://docuflow:supersecret@localhost:5432/docuflow_db
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: PYTHONPATH=. python -m app.evals.run_ragas
+      - name: Upload Evaluation Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ragas-eval-report
+          path: apps/ai-worker/app/evals/latest_eval_report.json
