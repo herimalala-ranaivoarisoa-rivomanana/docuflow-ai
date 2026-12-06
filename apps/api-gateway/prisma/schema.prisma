@@ -28,13 +28,13 @@ model Document {
 }
 
 model DocumentChunk {
-  id         String                      @id @default(uuid())
+  id         String                 @id @default(uuid())
   documentId String
-  document   Document                    @relation(fields: [documentId], references: [id], onDelete: Cascade)
-  content    String                      @db.Text
+  document   Document               @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content    String                 @db.Text
   pageNumber Int
   metadata   Json?
-  embedding  Unsupported("vector(1536)")?
+  embedding  Unsupported("vector")?
 
   @@index([documentId])
 }

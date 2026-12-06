@@ -61,6 +61,10 @@ class RAGPipeline:
                         )
                     )
 
+            if not chunks_to_insert:
+                logger.warning("document_empty_no_text", document_id=document_id)
+                return 0
+
             with psycopg.connect(settings.database_url) as conn:
                 register_vector(conn)
                 with conn.cursor() as cur:

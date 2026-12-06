@@ -18,9 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-          cache-dependency-path: apps/api-gateway/package-lock.json
-      - run: npm ci
+      - run: npm install
       - run: npx prisma generate
         env:
           DATABASE_URL: postgresql://docuflow:supersecret@localhost:5432/docuflow_db

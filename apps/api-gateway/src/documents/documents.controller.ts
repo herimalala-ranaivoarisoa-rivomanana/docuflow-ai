@@ -19,23 +19,14 @@ import { mkdirSync } from 'node:fs';
 import { Observable } from 'rxjs';
 import { DocumentsService, SseMessageEvent } from './documents.service.js';
 
-const UPLOAD_DIR = resolve('/app/uploads');
+const UPLOAD_DIR = resolve(process.env.UPLOAD_DIR || '/app/uploads');
 
-/**
- * Contrôleur REST et Server-Sent Events (SSE) exposant les opérations documentaires.
- */
 @Controller('documents')
 export class DocumentsController {
   constructor(private readonly documentsService: DocumentsService) {
     mkdirSync(UPLOAD_DIR, { recursive: true });
   }
 
-  /**
-   * Téléverse un fichier PDF et déclenche son indexation vectorielle.
-   * @param {Express.Multer.File} file Fichier PDF transmis en multipart/form-data.
-   * @param {string} privacyMode Indicateur booléen sous forme de chaîne ('true' | 'false').
-   * @returns {Promise<object>} Métadonnées du document indexé.
-   */
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('file', {
@@ -77,22 +68,11 @@ export class DocumentsController {
     );
   }
 
-  /**
-   * Récupère la liste des documents et leurs derniers résultats d'audit.
-   * @returns {Promise<object[]>} Liste des documents.
-   */
   @Get()
   async getDocuments(): Promise<object[]> {
     return this.documentsService.listDocuments();
   }
 
-  /**
-   * Ouvre un flux Server-Sent Events (SSE) pour suivre l'exécution de l'agent IA en direct.
-   * @param {string} id Identifiant du document cible.
-   * @param {string} prompt Question ou instruction d'audit.
-   * @param {string} traceId Identifiant de corrélation HTTP optionnel.
-   * @returns {Observable<SseMessageEvent>} Flux d'événements temps réel.
-   */
   @Sse(':id/audit/stream')
   streamAudit(
     @Param('id') id: string,

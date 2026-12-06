@@ -6,7 +6,7 @@ COPY package*.json ./
 COPY prisma ./prisma/
 COPY prisma.config.ts ./
 
-RUN npm ci
+RUN npm install
 
 COPY tsconfig.json ./
 COPY src ./src/
@@ -15,4 +15,4 @@ RUN npx prisma generate && npm run build
 
 EXPOSE 4000
 
-CMD ["npm", "run", "start:prod"]
+CMD ["sh", "-c", "npx prisma db push --accept-data-loss && npm run start:prod"]
