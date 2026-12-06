@@ -1,5 +1,5 @@
 import uuid
-import fitz
+import pymupdf as fitz
 import psycopg
 from pgvector.psycopg import register_vector
 from langchain_text_splitters import RecursiveCharacterTextSplitter
