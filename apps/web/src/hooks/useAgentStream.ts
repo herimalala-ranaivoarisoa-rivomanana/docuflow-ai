@@ -28,8 +28,8 @@ export interface AgentStreamState {
 }
 
 /**
- * Hook React gérant la connexion Server-Sent Events (SSE) vers l'API Gateway
- * pour suivre l'exécution de l'agent IA en temps réel.
+ * React hook managing Server-Sent Events (SSE) connection to API Gateway
+ * for real-time AI agent execution tracking.
  */
 export function useAgentStream() {
   const [state, setState] = useState<AgentStreamState>({

@@ -10,8 +10,8 @@ export interface SseMessageEvent {
 }
 
 /**
- * Service métier orchestrant l'ingestion documentaire, le streaming d'audit IA
- * et le déclenchement des automatisations externes via webhook n8n.
+ * Business service orchestrating document ingestion, AI audit streaming,
+ * and external automation triggering via n8n webhook.
  */
 @Injectable()
 export class DocumentsService {
@@ -29,11 +29,11 @@ export class DocumentsService {
   ) {}
 
   /**
-   * Enregistre un document PDF en base de données et lance son indexation vectorielle.
-   * @param {string} filename Nom original du fichier téléversé.
-   * @param {string} filePath Chemin physique du fichier sur le volume partagé.
-   * @param {boolean} privacyMode Active le mode local Ollama et le masquage PII.
-   * @returns {Promise<object>} Le document créé et le statut d'indexation.
+   * Register a PDF document in database and trigger vector indexing.
+   * @param filename Original uploaded filename
+   * @param filePath Physical file path on shared volume
+   * @param privacyMode Enable local Ollama mode and PII masking
+   * @returns Created document and indexing status
    */
   async ingestDocument(
     filename: string,
@@ -72,7 +72,7 @@ export class DocumentsService {
       });
 
       this.logger.log(
-        `Document ${document.id} indexé (${result.chunks_indexed} segments)`,
+        `Document ${document.id} indexed (${result.chunks_indexed} chunks)`,
       );
 
       return {
@@ -84,14 +84,14 @@ export class DocumentsService {
         where: { id: document.id },
         data: { status: DocStatus.FAILED },
       });
-      this.logger.error(`Échec ingestion document ${document.id}`, error);
+      this.logger.error(`Document ingestion failed ${document.id}`, error);
       throw error;
     }
   }
 
   /**
-   * Liste tous les documents enregistrés avec leur dernier audit.
-   * @returns {Promise<object[]>} Liste ordonnée des documents.
+   * List all registered documents with their latest audit.
+   * @returns Ordered list of documents
    */
   async listDocuments(): Promise<object[]> {
     return this.prisma.document.findMany({
@@ -106,11 +106,11 @@ export class DocumentsService {
   }
 
   /**
-   * Exécute un audit IA en streaming SSE et déclenche n8n si une validation humaine est requise.
-   * @param {string} documentId Identifiant unique du document à auditer.
-   * @param {string} prompt Instruction ou question métier de l'utilisateur.
-   * @param {string} traceId Identifiant de traçabilité distribuée.
-   * @returns {Observable<SseMessageEvent>} Flux d'événements temps réel pour le client.
+   * Execute AI audit with SSE streaming and trigger n8n if human review required.
+   * @param documentId Document ID to audit
+   * @param prompt Audit instruction or question
+   * @param traceId Distributed trace ID
+   * @returns Real-time event stream for client
    */
   streamAudit(
     documentId: string,
@@ -123,12 +123,11 @@ export class DocumentsService {
   }
 
   /**
-   * Gère la consommation du flux HTTP du worker Python et la sauvegarde finale en base.
-   * @param {string} documentId Identifiant du document.
-   * @param {string} prompt Question d'audit.
-   * @param {string} traceId Identifiant de trace.
-   * @param {Subscriber<SseMessageEvent>} subscriber Souscripteur RxJS du flux SSE.
-   * @returns {Promise<void>}
+   * Consume HTTP stream from Python worker and persist final audit results.
+   * @param documentId Document ID
+   * @param prompt Audit question
+   * @param traceId Trace ID
+   * @param subscriber RxJS subscriber for SSE stream
    */
   private async executeAuditStream(
     documentId: string,
@@ -145,7 +144,7 @@ export class DocumentsService {
       });
 
       if (!document) {
-        throw new NotFoundException(`Document ${documentId} introuvable`);
+        throw new NotFoundException(`Document ${documentId} not found`);
       }
 
       privacyMode = document.privacyMode;
@@ -164,7 +163,7 @@ export class DocumentsService {
       });
 
       if (!response.ok || !response.body) {
-        throw new Error(`Erreur flux AI Worker: ${response.status}`);
+        throw new Error(`AI Worker stream error: ${response.status}`);
       }
 
       const reader = response.body.getReader();
@@ -246,7 +245,7 @@ export class DocumentsService {
         status: 'error',
         privacy_mode: String(privacyMode),
       });
-      this.logger.error(`Erreur pendant l'audit SSE (${traceId})`, error);
+      this.logger.error(`Error during SSE audit (${traceId})`, error);
       subscriber.next({
         data: {
           step: 'error',
@@ -259,12 +258,12 @@ export class DocumentsService {
   }
 
   /**
-   * Envoie une alerte structurée vers le webhook n8n lorsqu'une anomalie est détectée.
-   * @param {string} documentId Identifiant du document audité.
-   * @param {string} filename Nom du fichier source.
-   * @param {Record<string, unknown> | null} structuredData Données JSON extraites par l'agent.
-   * @param {string} summary Synthèse textuelle de l'audit.
-   * @returns {Promise<boolean>} Vrai si le webhook n8n a été déclenché avec succès.
+   * Send structured alert to n8n webhook when anomaly detected.
+   * @param documentId Audited document ID
+   * @param filename Source filename
+   * @param structuredData JSON data extracted by agent
+   * @param summary Audit summary text
+   * @returns True if n8n webhook triggered successfully
    */
   private async triggerN8nIfRequired(
     documentId: string,
@@ -300,7 +299,7 @@ export class DocumentsService {
       });
       return response.ok;
     } catch (error) {
-      this.logger.warn(`Webhook n8n inaccessible pour ${documentId}`, error);
+      this.logger.warn(`n8n webhook unreachable for ${documentId}`, error);
       return false;
     }
   }

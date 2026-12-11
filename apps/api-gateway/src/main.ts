@@ -4,7 +4,7 @@ import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module.js';
 
 /**
- * Initialise et démarre le serveur HTTP NestJS avec journalisation structurée et CORS activé.
+ * Initialize and start NestJS HTTP server with structured logging and CORS enabled.
  * @returns {Promise<void>}
  */
 async function bootstrap(): Promise<void> {

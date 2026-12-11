@@ -1,1 +1,63 @@
-$@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: docker
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: docker
+          __path__: /var/lib/docker/containers/*/*-json.log
+
+  - job_name: api-gateway
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: api-gateway
+          service: api-gateway
+          __path__: /var/log/api-gateway/*.log
+
+  - job_name: ai-worker
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: ai-worker
+          service: ai-worker
+          __path__: /var/log/ai-worker/*.log
+
+  - job_name: web
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: web
+          service: web
+          __path__: /var/log/web/*.log
+
+  - job_name: postgres
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: postgres
+          service: postgres
+          __path__: /var/log/postgresql/*.log
+
+  - job_name: nginx
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: nginx
+          service: nginx
+          __path__: /var/log/nginx/*.log

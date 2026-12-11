@@ -1,1 +1,7 @@
-$@
+# DocuFlow AI Worker - Test Dependencies
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
+httpx>=0.26.0
+faker>=20.0.0
+pytest-mock>=3.12.0

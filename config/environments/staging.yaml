@@ -1,1 +1,75 @@
-$@
+# DocuFlow AI - Staging Configuration
+# Overrides base.yaml for staging environment
+
+app:
+  name: "DocuFlow AI (Staging)"
+  debug: false
+
+database:
+  host: "${POSTGRES_HOST}"
+  port: 5432
+  username: "${POSTGRES_USER}"
+  password: "${POSTGRES_PASSWORD}"
+  name: "${POSTGRES_DB}"
+  ssl: true
+  pool_size: 20
+  max_overflow: 40
+
+redis:
+  host: "${REDIS_HOST}"
+  port: 6379
+  password: "${REDIS_PASSWORD}"
+
+ai_worker:
+  url: "http://ai-worker:8000"
+  timeout: 300
+
+n8n:
+  webhook_url: "${N8N_WEBHOOK_URL}"
+
+auth:
+  jwt_secret: "${JWT_SECRET}"
+  jwt_expires_in: "24h"
+  bcrypt_rounds: 12
+
+cors:
+  origin: "${CORS_ORIGIN}"
+  credentials: true
+
+logging:
+  level: "info"
+  format: "json"
+  pretty_print: false
+
+monitoring:
+  prometheus:
+    enabled: true
+    port: 9090
+  grafana:
+    enabled: true
+    port: 3001
+  jaeger:
+    enabled: true
+    agent_host: "jaeger"
+  loki:
+    enabled: true
+    host: "loki"
+
+llm:
+  default_provider: "openrouter"
+  openrouter:
+    model: "nvidia/nemotron-3-ultra"
+  openai:
+    model: "gpt-4o-mini"
+  ollama:
+    model: "llama3.1:8b"
+
+guardrails:
+  pii_detection: true
+  prompt_injection_detection: true
+
+evaluation:
+  ragas:
+    enabled: true
+    faithfulness_threshold: 0.85
+    answer_relevancy_threshold: 0.80

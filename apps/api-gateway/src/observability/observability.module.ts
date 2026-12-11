@@ -8,8 +8,8 @@ import {
 } from '@willsoto/nestjs-prometheus';
 
 /**
- * Module central d'observabilité fournissant la journalisation structurée JSON
- * et l'exposition des métriques applicatives et IA au format Prometheus.
+ * Central observability module providing structured JSON logging
+ * and application/AI metrics exposure in Prometheus format.
  */
 @Module({
   imports: [
@@ -35,12 +35,12 @@ import {
   providers: [
     makeCounterProvider({
       name: 'docuflow_ai_audits_total',
-      help: 'Nombre total d audits documentaires exécutés par les agents IA',
+      help: 'Total number of document audits executed by AI agents',
       labelNames: ['status', 'privacy_mode'],
     }),
     makeHistogramProvider({
       name: 'docuflow_ai_latency_seconds',
-      help: 'Latence des requêtes vers le microservice Python AI Worker',
+      help: 'Latency of requests to Python AI Worker microservice',
       buckets: [0.5, 1, 2, 5, 10, 30],
     }),
   ],

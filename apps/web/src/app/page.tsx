@@ -19,7 +19,7 @@ interface UploadedDocument {
 }
 
 /**
- * Page principale de DocuFlow AI orchestrant l'upload PDF et le streaming SSE.
+ * Main DocuFlow AI dashboard page orchestrating PDF upload and SSE streaming.
  */
 export default function DocuFlowDashboard() {
   const [document, setDocument] = useState<UploadedDocument | null>(null);

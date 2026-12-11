@@ -15,8 +15,8 @@ interface AuditResultsPanelProps {
 }
 
 /**
- * Affiche les données JSON extraites par l'agent, le rapport synthétique
- * ainsi que les segments sources extraits de pgvector.
+ * Display JSON data extracted by agent, synthetic audit report,
+ * and source segments retrieved from pgvector.
  */
 export function AuditResultsPanel({
   structuredData,

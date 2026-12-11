@@ -1,18 +1,46 @@
 [
   {
-    "user_input": "Quel est le montant total TTC de la facture et la date d'échéance ?",
-    "reference": "Le montant total TTC est de 14 400 EUR et la date d'échéance est fixée au 30 novembre 2026.",
-    "retrieved_contexts": [
-      "Facture N° FAC-2026-089. Total HT : 12 000 EUR. TVA (20%) : 2 400 EUR. Total TTC : 14 400 EUR.",
-      "Conditions de règlement : paiement exigible sous 30 jours, soit au plus tard le 30 novembre 2026."
+    "document_id": "eval-doc-1",
+    "question": "Extract the total amount, currency, and check for any anomalies in this invoice",
+    "ground_truth": "The invoice total is 2500.00 EUR with payment terms of 30 days. No anomalies detected.",
+    "contexts": [
+      "Invoice #INV-2024-001 Date: 2024-01-15",
+      "Supplier: ACME Corp | Client: Beta Ltd",
+      "Description: Consulting Services Q1 2024",
+      "Subtotal: 2500.00 EUR",
+      "Tax (20%): 500.00 EUR",
+      "Total: 3000.00 EUR",
+      "Payment Terms: Net 30 days",
+      "Late Payment Penalty: 1.5% per month"
     ]
   },
   {
-    "user_input": "Quelle est la pénalité prévue en cas de retard de livraison ?",
-    "reference": "Une pénalité forfaitaire de 1,5 % du montant total hors taxes par semaine de retard est appliquée, plafonnée à 10 %.",
-    "retrieved_contexts": [
-      "Article 8 - Pénalités : Tout retard de livraison entraînera une pénalité de 1,5 % du montant HT par semaine entamée.",
-      "Le montant cumulé des pénalités de retard ne pourra excéder un plafond global de 10 % du contrat."
+    "document_id": "eval-doc-2",
+    "question": "What is the contract value and are there any penalty clauses?",
+    "ground_truth": "Contract value is 50,000 USD with a 5% penalty for late delivery beyond 60 days.",
+    "contexts": [
+      "SERVICE AGREEMENT",
+      "Between: Alpha Inc and Gamma LLC",
+      "Contract Value: $50,000 USD",
+      "Delivery Deadline: 60 days from signing",
+      "Penalty Clause: 5% of contract value per week of delay",
+      "Maximum Penalty: 25% of contract value",
+      "Payment Schedule: 30% upfront, 40% at milestone, 30% on completion"
+    ]
+  },
+  {
+    "document_id": "eval-doc-3",
+    "question": "Extract all financial figures and identify any discrepancies",
+    "ground_truth": "Document shows revenue of 100,000 EUR, expenses of 75,000 EUR, net profit 25,000 EUR. Discrepancy: expenses don't match line items sum.",
+    "contexts": [
+      "FINANCIAL STATEMENT Q4 2023",
+      "Revenue: 100,000 EUR",
+      "Cost of Goods Sold: 45,000 EUR",
+      "Operating Expenses: 30,000 EUR",
+      "Total Expenses: 75,000 EUR",
+      "Net Profit: 25,000 EUR",
+      "Line Items: Rent 15,000 | Salaries 20,000 | Marketing 8,000 | Other 5,000",
+      "Note: Line items sum to 48,000, not matching reported 75,000"
     ]
   }
 ]

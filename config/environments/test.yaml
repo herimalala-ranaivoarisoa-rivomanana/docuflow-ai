@@ -1,1 +1,65 @@
-$@
+# DocuFlow AI - Test Configuration
+# Overrides base.yaml for test environment
+
+app:
+  name: "DocuFlow AI (Test)"
+  debug: true
+
+database:
+  host: "localhost"
+  port: 5433
+  username: "docuflow_test"
+  password: "test_secret"
+  name: "docuflow_test_db"
+  ssl: false
+  pool_size: 2
+  max_overflow: 5
+
+redis:
+  host: "localhost"
+  port: 6380
+
+ai_worker:
+  url: "http://localhost:8001"
+
+n8n:
+  webhook_url: ""
+
+auth:
+  jwt_secret: "test_jwt_secret_not_for_production"
+  jwt_expires_in: "1h"
+  bcrypt_rounds: 4
+
+cors:
+  origin: "http://localhost:3000"
+
+logging:
+  level: "silent"
+  format: "json"
+
+monitoring:
+  prometheus:
+    enabled: false
+  grafana:
+    enabled: false
+  jaeger:
+    enabled: false
+  loki:
+    enabled: false
+
+llm:
+  default_provider: "mock"
+  openrouter:
+    model: "nvidia/nemotron-3-ultra"
+  openai:
+    model: "gpt-4o-mini"
+  ollama:
+    model: "llama3.1:8b"
+
+guardrails:
+  pii_detection: true
+  prompt_injection_detection: true
+
+evaluation:
+  ragas:
+    enabled: false

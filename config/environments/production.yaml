@@ -1,1 +1,97 @@
-$@
+# DocuFlow AI - Production Configuration
+# Overrides base.yaml for production environment
+
+app:
+  name: "DocuFlow AI"
+  debug: false
+
+database:
+  host: "${POSTGRES_HOST}"
+  port: 5432
+  username: "${POSTGRES_USER}"
+  password: "${POSTGRES_PASSWORD}"
+  name: "${POSTGRES_DB}"
+  ssl: true
+  pool_size: 50
+  max_overflow: 100
+
+redis:
+  host: "${REDIS_HOST}"
+  port: 6379
+  password: "${REDIS_PASSWORD}"
+  db: 0
+
+ai_worker:
+  url: "http://ai-worker:8000"
+  timeout: 600
+  max_retries: 5
+
+n8n:
+  webhook_url: "${N8N_WEBHOOK_URL}"
+  timeout: 60
+
+auth:
+  jwt_secret: "${JWT_SECRET}"
+  jwt_expires_in: "15m"
+  jwt_refresh_expires_in: "7d"
+  bcrypt_rounds: 14
+
+cors:
+  origin: "${CORS_ORIGIN}"
+  credentials: true
+
+logging:
+  level: "warn"
+  format: "json"
+  pretty_print: false
+
+monitoring:
+  prometheus:
+    enabled: true
+    port: 9090
+  grafana:
+    enabled: true
+    port: 3001
+  jaeger:
+    enabled: true
+    agent_host: "jaeger"
+  loki:
+    enabled: true
+    host: "loki"
+
+llm:
+  default_provider: "openrouter"
+  openrouter:
+    model: "nvidia/nemotron-3-ultra"
+    temperature: 0.0
+    max_tokens: 8192
+  openai:
+    model: "gpt-4o"
+    temperature: 0.0
+    max_tokens: 8192
+  ollama:
+    model: "llama3.1:70b"
+    temperature: 0.0
+    max_tokens: 8192
+
+guardrails:
+  pii_detection: true
+  pii_patterns:
+    - "email"
+    - "iban"
+    - "phone"
+    - "credit_card"
+    - "ssn"
+    - "passport"
+    - "drivers_license"
+  prompt_injection_detection: true
+  max_prompt_length: 50000
+  allowed_domains: []
+
+evaluation:
+  ragas:
+    enabled: true
+    faithfulness_threshold: 0.90
+    answer_relevancy_threshold: 0.85
+    context_precision_threshold: 0.80
+    context_recall_threshold: 0.80

@@ -1,1 +1,108 @@
-$@
+# DocuFlow AI - Base Configuration
+# Shared configuration across all environments
+
+app:
+  name: "DocuFlow AI"
+  version: "1.0.0"
+  description: "Autonomous Document Audit & RAG Platform"
+
+database:
+  host: "postgres"
+  port: 5432
+  username: "docuflow"
+  password: "supersecret"
+  name: "docuflow_db"
+  ssl: false
+  pool_size: 10
+  max_overflow: 20
+
+redis:
+  host: "redis"
+  port: 6379
+  password: ""
+  db: 0
+
+ai_worker:
+  url: "http://ai-worker:8000"
+  timeout: 300
+  max_retries: 3
+
+n8n:
+  webhook_url: ""
+  timeout: 30
+
+auth:
+  jwt_secret: "dev_jwt_secret_a_changer_en_production"
+  jwt_expires_in: "24h"
+  jwt_refresh_expires_in: "7d"
+  bcrypt_rounds: 12
+
+cors:
+  origin: "http://localhost:3000"
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+  credentials: true
+
+logging:
+  level: "info"
+  format: "json"
+  pretty_print: false
+
+monitoring:
+  prometheus:
+    enabled: true
+    port: 9090
+    path: "/metrics"
+  grafana:
+    enabled: true
+    port: 3001
+  jaeger:
+    enabled: true
+    agent_host: "jaeger"
+    agent_port: 6831
+  loki:
+    enabled: true
+    host: "loki"
+    port: 3100
+
+rag:
+  chunk_size: 1000
+  chunk_overlap: 200
+  embedding_model: "text-embedding-3-small"
+  embedding_dimension: 1536
+  top_k: 5
+  similarity_threshold: 0.7
+
+llm:
+  default_provider: "openrouter"
+  openrouter:
+    model: "nvidia/nemotron-3-ultra"
+    temperature: 0.1
+    max_tokens: 4096
+  openai:
+    model: "gpt-4o-mini"
+    temperature: 0.1
+    max_tokens: 4096
+  ollama:
+    model: "llama3.1:8b"
+    temperature: 0.1
+    max_tokens: 4096
+
+guardrails:
+  pii_detection: true
+  pii_patterns:
+    - "email"
+    - "iban"
+    - "phone"
+    - "credit_card"
+    - "ssn"
+  prompt_injection_detection: true
+  max_prompt_length: 10000
+  allowed_domains: []
+
+evaluation:
+  ragas:
+    enabled: true
+    faithfulness_threshold: 0.85
+    answer_relevancy_threshold: 0.80
+    context_precision_threshold: 0.75
+    context_recall_threshold: 0.75
