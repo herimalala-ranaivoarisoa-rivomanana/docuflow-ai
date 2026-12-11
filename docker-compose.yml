@@ -4,9 +4,9 @@ services:
     container_name: docuflow-db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-docuflow}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-supersecret}
-      POSTGRES_DB: ${POSTGRES_DB:-docuflow_db}
+      POSTGRES_USER: ${DOCUFLOW__DATABASE__USER:-docuflow}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB: ${DOCUFLOW__DATABASE__NAME:-docuflow_db}
     ports:
       - "5432:5432"
     volumes:
@@ -17,6 +17,16 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+    secrets:
+      - db_password
 
   ollama:
     image: ollama/ollama:latest
